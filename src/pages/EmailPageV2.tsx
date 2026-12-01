@@ -534,6 +534,7 @@ export const EmailPageV2 = ({
                     <SinglishScoreSection
                         score={singlishScore}
                         isUnavailable={isScoreUnavailable}
+                        onTryAgain={handleParticipateAgain}
                     />
 
                     <Box

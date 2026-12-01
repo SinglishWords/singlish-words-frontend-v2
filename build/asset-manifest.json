@@ -1,19 +1,27 @@
 {
   "files": {
-    "main.css": "/static/css/main.d23e13c2.css",
-    "main.js": "/static/js/main.e1a58621.js",
+    "main.css": "/static/css/main.ce13f8dc.css",
+    "main.js": "/static/js/main.faeed035.js",
     "static/js/930.de81e193.chunk.js": "/static/js/930.de81e193.chunk.js",
     "static/js/488.ebe41267.chunk.js": "/static/js/488.ebe41267.chunk.js",
     "static/media/NUS_Logo.png": "/static/media/NUS_Logo.a55bd0b7dbc6ee6c9095.png",
     "static/media/National_University_of_Singapore-Logo.wine.png": "/static/media/National_University_of_Singapore-Logo.wine.efb09064166004d1f529.png",
     "static/media/SWOSW_QR.png": "/static/media/SWOSW_QR.f710dfe7c0064f6d850c.png",
+    "static/media/poppins-latin-400-normal.woff": "/static/media/poppins-latin-400-normal.1458587c0aa7cd06b82b.woff",
+    "static/media/poppins-latin-300-normal.woff": "/static/media/poppins-latin-300-normal.3555e897caceedb85c78.woff",
+    "static/media/poppins-latin-800-normal.woff": "/static/media/poppins-latin-800-normal.c85b4172ef8cea3d563d.woff",
+    "static/media/poppins-latin-700-normal.woff": "/static/media/poppins-latin-700-normal.cd04c2ad00870c9ceebf.woff",
+    "static/media/poppins-latin-400-normal.woff2": "/static/media/poppins-latin-400-normal.405055dd680fa1dcdfa2.woff2",
+    "static/media/poppins-latin-300-normal.woff2": "/static/media/poppins-latin-300-normal.39576fe9df8a22cc1bcc.woff2",
+    "static/media/poppins-latin-800-normal.woff2": "/static/media/poppins-latin-800-normal.ca6a92cea2062ebec667.woff2",
+    "static/media/poppins-latin-700-normal.woff2": "/static/media/poppins-latin-700-normal.d86662fe776dae29ea78.woff2",
     "index.html": "/index.html",
-    "main.d23e13c2.css.map": "/static/css/main.d23e13c2.css.map",
-    "main.e1a58621.js.map": "/static/js/main.e1a58621.js.map",
+    "main.ce13f8dc.css.map": "/static/css/main.ce13f8dc.css.map",
+    "main.faeed035.js.map": "/static/js/main.faeed035.js.map",
     "488.ebe41267.chunk.js.map": "/static/js/488.ebe41267.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.d23e13c2.css",
-    "static/js/main.e1a58621.js"
+    "static/css/main.ce13f8dc.css",
+    "static/js/main.faeed035.js"
   ]
 }

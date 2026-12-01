@@ -1,10 +1,11 @@
-import { Box, LinearProgress, Stack, Typography } from "@mui/material";
+import { Box, LinearProgress, Link, Stack, Typography } from "@mui/material";
 
 import type { SinglishScore } from "src/utils/logic/resultsLogic";
 
 type SinglishScoreSectionProps = {
     score: SinglishScore | null;
     isUnavailable?: boolean;
+    onTryAgain?: () => void;
 };
 
 const EMOJI_FONTS =
@@ -13,6 +14,7 @@ const EMOJI_FONTS =
 export const SinglishScoreSection = ({
     score,
     isUnavailable = false,
+    onTryAgain
 }: SinglishScoreSectionProps) => {
     if (isUnavailable) return null;
 
@@ -118,9 +120,32 @@ export const SinglishScoreSection = ({
                             textAlign: "left",
                         }}
                     >
-                        This score reflects how much Singlish you know, and
-                        how well it aligns with other people.
+                        This score reflects how much Singlish you know and how closely
+                        your associations match other people’s.
                     </Typography>
+
+                    {onTryAgain && (
+                        <Typography
+                            sx={{
+                                fontSize: { xs: 14, sm: 16 },
+                                color: "#617D9F",
+                                lineHeight: 1.5,
+                                mt: 1,
+                                textAlign: "left",
+                            }}
+                        >
+                            Not happy with your score?{" "}
+                            <Link
+                                component="button"
+                                type="button"
+                                onClick={onTryAgain}
+                                underline="always"
+                                sx={{ font: "inherit", fontWeight: 700, verticalAlign: "baseline" }}
+                            >
+                                Try again!
+                            </Link>
+                        </Typography>
+                    )}
                 </Box>
             </Stack>
         </Box>

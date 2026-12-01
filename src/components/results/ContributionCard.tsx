@@ -4,38 +4,35 @@ import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import NUSLogo from "src/assets/images/National_University_of_Singapore-Logo.wine.png";
 import SWOSWQR from "src/assets/images/SWOSW_QR.png";
 import type { SinglishScore } from "src/utils/logic/resultsLogic";
+import "@fontsource/poppins/latin-300.css";
+import "@fontsource/poppins/latin-400.css";
+import "@fontsource/poppins/latin-700.css";
+import "@fontsource/poppins/latin-800.css";
 
-const CARD_THEMES = {
-    ivory: { background: "#FFF8E7", panel: "#FFFFFF", line: "#E6D9B8" },
-    offWhite: { background: "#F8F9FA", panel: "#FFF8E7", line: "#D5DEE6" },
-    paleBlue: { background: "#EAF3FA", panel: "#FFFFFF", line: "#C5D9EA" },
-    paleBlueWithIvory: { background: "#EAF3FA", panel: "#F8F9FA", line: "#C5D9EA" },
-    azureWithOrange: { background: "#E6F0F8", panel: "#FFF6EA", line: "#C5D9EA" }
+// Instagram Story at 1x; exported at 3x = 1080 x 1920.
+export const CARD_WIDTH = 360;
+export const CARD_HEIGHT = 640;
+
+const CARD_THEME = {
+    background: "#E6F0F8", // light azure
+    panel: "#FFFFFF",      // was #FFF6EA (light orange); trying white
+    line: "#C5D9EA",
 } as const;
 
-// Change this one value to switch the card's look.
-const CARD_THEME = CARD_THEMES.azureWithOrange;
-
-// Secondary text; passes 4.5:1 on all three backgrounds.
+// Secondary text; passes 4.5:1 on the azure card and white panels.
 const MUTED_TEXT = "#4A6D8C";
 
 const SURVEY_URL = "https://singlishwords.nus.edu.sg/";
 
+const PANEL_RADIUS = "14px";
+
 type ContributionCardProps = {
-    participantName?: string;
     singlishScore: SinglishScore | null;
     isScoreUnavailable?: boolean;
     associationsContributed: number;
     cueWordsExplored: number;
-    format?: "story" | "linkedin";
 };
 
-/**
- * Placeholder for the QR code. Once `qrcode.react` is installed, replace
- * the "QR" text with:
- *   <QRCodeSVG value={SURVEY_URL} size={size - 10} level="M" />
- * Keep the white background and padding: scanners need the quiet zone.
- */
 const QrCode = ({ size }: { size: number }) => (
     <Box
         component="img"
@@ -61,17 +58,15 @@ const EMOJI_FONTS =
 
 const ScoreBlock = ({
     score,
-    isStory,
     isScoreUnavailable = false,
 }: {
     score: SinglishScore | null;
-    isStory: boolean;
     isScoreUnavailable?: boolean;
 }) => {
     const center = { textAlign: "center" as const };
     const smallText = {
         ...center,
-        fontSize: isStory ? 20 : 15,
+        fontSize: 20,
         fontWeight: 300,
         lineHeight: 1.2,
     };
@@ -87,13 +82,13 @@ const ScoreBlock = ({
             sx={{
                 flexShrink: 0, // height follows the content, not the card
                 bgcolor: CARD_THEME.panel,
-                borderRadius: "14px",
+                borderRadius: PANEL_RADIUS,
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
-                rowGap: isStory ? 2 : 1.25, // score group -> comment
+                rowGap: 2, // score group -> comment
                 px: 2,
-                py: isStory ? 2 : 1.5,
+                py: 2,
             }}
         >
             {score ? (
@@ -104,10 +99,10 @@ const ScoreBlock = ({
                         <Typography
                             sx={{
                                 ...center,
-                                fontSize: isStory ? 72 : 54,
+                                fontSize: 72,
                                 fontWeight: 800,
                                 lineHeight: 1,
-                                my: isStory ? 1 : 0.5,
+                                my: 1,
                             }}
                         >
                             {score.score}%
@@ -119,7 +114,7 @@ const ScoreBlock = ({
                     <Typography
                         sx={{
                             ...center,
-                            fontSize: isStory ? 26 : 19,
+                            fontSize: 26,
                             fontWeight: 800,
                             lineHeight: 1.2,
                         }}
@@ -149,35 +144,31 @@ const ScoreBlock = ({
 };
 
 export const ContributionCard = ({
-    participantName,
     singlishScore,
     isScoreUnavailable,
     associationsContributed,
     cueWordsExplored,
-    format,
 }: ContributionCardProps) => {
-
-    const isStory = format === "story";
-
     return (
         <Box
             sx={{
-                width: 360,
-                height: isStory ? 640 : 450,
+                width: CARD_WIDTH,
+                height: CARD_HEIGHT,
                 boxSizing: "border-box",
                 overflow: "hidden",
                 position: "relative",
+                // Extra top/bottom room for Instagram's own UI overlays.
                 px: "18px",
-                pt: isStory ? "72px" : "18px",
-                pb: isStory ? "88px" : "18px",
-                justifyContent: "space-between",
-                gap: 1, // minimum gap; extra space is distributed by space-between
-                background: CARD_THEME.background,
-                color: "#003D7C",
+                pt: "72px",
+                pb: "88px",
                 display: "flex",
                 flexDirection: "column",
-                fontFamily: "Roboto, Arial, sans-serif",
-                // gap: isStory ? 1.25 : 0.75,
+                // Spare height becomes even spacing between the sections.
+                justifyContent: "space-between",
+                gap: 1, // minimum gap
+                background: CARD_THEME.background,
+                color: "#003D7C",
+                fontFamily: '"Poppins", Roboto, Arial, sans-serif',
             }}
         >
             {/* NUS and study identity */}
@@ -233,13 +224,6 @@ export const ContributionCard = ({
                 </Box>
             </Stack>
 
-            {/* <Box
-                sx={{
-                    height: "1px",
-                    bgcolor: CARD_THEME.line,
-                    flexShrink: 0,
-                }}
-            /> */}
             <Typography
                 sx={{
                     fontSize: 16,
@@ -254,30 +238,13 @@ export const ContributionCard = ({
             <Box
                 sx={{
                     bgcolor: CARD_THEME.panel,
-                    borderRadius: 0,
+                    borderRadius: PANEL_RADIUS,
                     px: 2,
-                    py: isStory ? 2 : 1.5,
+                    py: 2,
                     flexShrink: 0,
                 }}
             >
-                {/* <Typography
-                    sx={{
-                        fontSize: 12,
-                        fontWeight: 700,
-                        letterSpacing: 1,
-                        mb: 0.75,
-                    }}
-                >
-                    {participantName?.trim()
-                        ? `${participantName.trim().toUpperCase()}'S CONTRIBUTION`
-                        : "MY CONTRIBUTION"}
-                </Typography> */}
-
-                <Stack
-                    direction="row"
-                    alignItems="center"
-                    spacing={2}
-                >
+                <Stack direction="row" alignItems="center" spacing={2}>
                     <Typography
                         sx={{
                             fontSize: 44,
@@ -317,32 +284,15 @@ export const ContributionCard = ({
                                 mt: 0.4,
                             }}
                         >
-                            Across{" "}
-                            {cueWordsExplored}{" "}
-                            cue words
+                            Across {cueWordsExplored} cue words
                         </Typography>
                     </Box>
                 </Stack>
             </Box>
 
-            {/* <Box
-                sx={{
-                    height: "1px",
-                    bgcolor: CARD_THEME.line,
-                    flexShrink: 0,
-                }}
-            /> */}
-
-            {/* <Typography
-                sx={{ fontSize: 14, fontWeight: 700, mb: 0.5, flexShrink: 0 }}
-            >
-                A glimpse of your Singlish associations
-            </Typography> */}
-
             {/* Singlish score */}
             <ScoreBlock
                 score={singlishScore}
-                isStory={isStory}
                 isScoreUnavailable={isScoreUnavailable}
             />
 
@@ -353,7 +303,7 @@ export const ContributionCard = ({
                 spacing={1.5}
                 sx={{ flexShrink: 0 }}
             >
-                <QrCode size={isStory ? 64 : 56} />
+                <QrCode size={64} />
 
                 <Box sx={{ flex: 1, minWidth: 0 }}>
                     <Typography
