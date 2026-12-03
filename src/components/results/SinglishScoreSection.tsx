@@ -1,4 +1,5 @@
 import { Box, LinearProgress, Link, Stack, Typography } from "@mui/material";
+import { getBandEmoji } from "src/utils/logic/bandEmoji";
 
 import type { SinglishScore } from "src/utils/logic/resultsLogic";
 
@@ -103,7 +104,7 @@ export const SinglishScoreSection = ({
                                         fontWeight: 400,
                                     }}
                                 >
-                                    {score.band.emoji}
+                                    {getBandEmoji(score.band)}
                                 </span>
                             </>
                         ) : (

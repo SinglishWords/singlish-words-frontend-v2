@@ -321,7 +321,7 @@ export const EmailPageV2 = ({
                                 <Typography
                                     sx={{
                                         fontSize: { xs: 13, sm: 15, md: 18 },
-                                        fontWeight: 600,
+                                        fontWeight: 400,
                                         color: "primary.main",
                                         lineHeight: 1.2,
                                     }}

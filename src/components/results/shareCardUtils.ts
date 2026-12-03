@@ -1,28 +1,54 @@
 import { toBlob } from "html-to-image";
 
-// Export size is the card's layout size x pixelRatio: 360x640 -> 1080x1920,
-// the native Instagram Story resolution.
 const EXPORT_PIXEL_RATIO = 3;
 
-// Convert the contribution card DOM element directly into a PNG Blob.
+// iOS browsers (all WebKit) and desktop Safari.
+const isWebKit = (): boolean => {
+    const ua = navigator.userAgent;
+    const isIOS =
+        /iP(hone|ad|od)/.test(ua) ||
+        (ua.includes("Macintosh") && navigator.maxTouchPoints > 1);
+    const isDesktopSafari = /^((?!chrome|android).)*safari/i.test(ua);
+    return isIOS || isDesktopSafari;
+};
+
+// Make sure the logo and QR code are fully decoded before capturing.
+const waitForImages = async (element: HTMLElement) => {
+    const images = Array.from(element.querySelectorAll("img"));
+
+    await Promise.all(
+        images.map(async image => {
+            try {
+                if (typeof image.decode === "function") await image.decode();
+            } catch {
+                // A broken image should not block the export.
+            }
+        })
+    );
+};
+
 export const exportCardAsPng = async (
     element: HTMLElement
 ): Promise<Blob> => {
     try {
-        // Make sure web fonts are loaded so text is measured and drawn correctly.
         await document.fonts?.ready;
+        await waitForImages(element);
 
-        const blob = await toBlob(element, {
+        const options = {
             pixelRatio: EXPORT_PIXEL_RATIO,
             cacheBust: true,
-            // offsetWidth/Height are layout sizes, unaffected by CSS transforms.
             width: element.offsetWidth,
             height: element.offsetHeight,
-            // Never inherit a preview transform or margin into the image.
             style: { transform: "none", margin: "0" },
-        });
+        };
 
-        // toBlob can return null if image generation fails.
+        // Safari draws images only on the second pass, so do one and discard it.
+        if (isWebKit()) {
+            await toBlob(element, options);
+        }
+
+        const blob = await toBlob(element, options);
+
         if (!blob) {
             throw new Error("Image generation returned an empty Blob.");
         }

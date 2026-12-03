@@ -279,14 +279,14 @@ export type SinglishScoreBand = {
     min: number;
     comment: string;
     emoji: string;
+    desktopEmoji?: string;
 };
 
-// Highest band first. Thresholds apply to the displayed score.
 export const SINGLISH_SCORE_BANDS: SinglishScoreBand[] = [
     { min: 80, comment: "Walao eh!", emoji: "😎" },
     { min: 60, comment: "Swee lah!", emoji: "✨" },
-    { min: 30, comment: "Shag bro", emoji: "😮‍💨" },
-    { min: 0, comment: "Why so cui one?", emoji: "🫠" },
+    { min: 30, comment: "Shag bro", emoji: "😮‍💨", desktopEmoji: "😤" },
+    { min: 0, comment: "Why so cui one?", emoji: "🫠", desktopEmoji: "🙃" },
 ];
 
 export type SinglishScore = {

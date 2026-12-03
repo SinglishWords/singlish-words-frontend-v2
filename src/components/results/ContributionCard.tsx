@@ -4,10 +4,7 @@ import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import NUSLogo from "src/assets/images/National_University_of_Singapore-Logo.wine.png";
 import SWOSWQR from "src/assets/images/SWOSW_QR.png";
 import type { SinglishScore } from "src/utils/logic/resultsLogic";
-import "@fontsource/poppins/latin-300.css";
-import "@fontsource/poppins/latin-400.css";
-import "@fontsource/poppins/latin-700.css";
-import "@fontsource/poppins/latin-800.css";
+import { getBandEmoji } from "src/utils/logic/bandEmoji";
 
 // Instagram Story at 1x; exported at 3x = 1080 x 1920.
 export const CARD_WIDTH = 360;
@@ -126,7 +123,7 @@ const ScoreBlock = ({
                                 fontWeight: 400,
                             }}
                         >
-                            {score.band.emoji}
+                            {getBandEmoji(score.band)}
                         </span>
                     </Typography>
                 </>
@@ -169,6 +166,7 @@ export const ContributionCard = ({
                 background: CARD_THEME.background,
                 color: "#003D7C",
                 fontFamily: '"Poppins", Roboto, Arial, sans-serif',
+                "& .MuiTypography-root": { fontFamily: "inherit" },
             }}
         >
             {/* NUS and study identity */}
@@ -307,7 +305,7 @@ export const ContributionCard = ({
 
                 <Box sx={{ flex: 1, minWidth: 0 }}>
                     <Typography
-                        sx={{ fontSize: 13, fontWeight: 700, lineHeight: 1.2 }}
+                        sx={{ fontSize: 13, fontWeight: 700, lineHeight: 1.2, textAlign: "left" }}
                     >
                         Think your Singlish better than mine?
                     </Typography>
@@ -318,6 +316,7 @@ export const ContributionCard = ({
                             fontWeight: 400,
                             lineHeight: 1.35,
                             mt: 0.35,
+                            textAlign: "left"
                         }}
                     >
                         Play the 5-minute game for yourself
