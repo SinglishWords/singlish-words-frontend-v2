@@ -305,7 +305,7 @@ export const ContributionCard = ({
 
                 <Box sx={{ flex: 1, minWidth: 0 }}>
                     <Typography
-                        sx={{ fontSize: 13, fontWeight: 700, lineHeight: 1.2, textAlign: "left" }}
+                        sx={{ fontSize: 12.5, fontWeight: 700, lineHeight: 1.2, textAlign: "left" }}
                     >
                         Think your Singlish better than mine?
                     </Typography>

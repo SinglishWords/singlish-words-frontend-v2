@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.ce13f8dc.css",
-    "main.js": "/static/js/main.3eabbe7e.js",
+    "main.js": "/static/js/main.ffcc0da4.js",
     "static/js/930.de81e193.chunk.js": "/static/js/930.de81e193.chunk.js",
     "static/js/488.ebe41267.chunk.js": "/static/js/488.ebe41267.chunk.js",
     "static/media/NUS_Logo.png": "/static/media/NUS_Logo.a55bd0b7dbc6ee6c9095.png",
@@ -17,11 +17,11 @@
     "static/media/poppins-latin-700-normal.woff2": "/static/media/poppins-latin-700-normal.d86662fe776dae29ea78.woff2",
     "index.html": "/index.html",
     "main.ce13f8dc.css.map": "/static/css/main.ce13f8dc.css.map",
-    "main.3eabbe7e.js.map": "/static/js/main.3eabbe7e.js.map",
+    "main.ffcc0da4.js.map": "/static/js/main.ffcc0da4.js.map",
     "488.ebe41267.chunk.js.map": "/static/js/488.ebe41267.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.ce13f8dc.css",
-    "static/js/main.3eabbe7e.js"
+    "static/js/main.ffcc0da4.js"
   ]
 }
