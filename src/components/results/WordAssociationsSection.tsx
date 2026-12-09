@@ -32,7 +32,7 @@ const categoryStyles = {
         color: "#174B83",
     },
     "less-common": {
-        label: "rare",
+        label: "less common",
         bg: "#FFF0E0",
         color: "#A64B12",
     },
