@@ -7,6 +7,8 @@ import type {
 } from "src/components/results/HighlightCard";
 import type { WordAssociationItem } from "src/components/results/WordAssociationCard";
 import { normalizeForMatch } from "src/utils/logic/singlishDictionaryLogic";
+import type { ExternalCounts } from "src/types/api/externalCounts.dto"
+import { normalizeCueKey } from "src/utils/logic/externalCountsLogic"
 
 const MIN_RESPONDENTS_FOR_CLASSIFICATION = 5;
 const COMMON_THRESHOLD = 0.1;
@@ -15,6 +17,7 @@ const MAX_COMMON_RANK = 3;
 type AssociationStats = {
     displayWord: string;
     respondentIds: Set<number>;
+    externalCount: number;
 };
 
 type CueStats = {
@@ -32,6 +35,7 @@ export type ResultsData = {
 const normalize = (word: string): string =>
     word.trim().toLocaleLowerCase();
 
+const getAssociationCount = (stats: AssociationStats) => stats.respondentIds.size + stats.externalCount;
 
 const getNonEmptyAssociations = (answer: Answer): string[] =>
     [
@@ -52,7 +56,8 @@ const getNonEmptyAssociations = (answer: Answer): string[] =>
  */
 export const buildResultsData = (
     form: Form,
-    allAnswers: Answer[]
+    allAnswers: Answer[],
+    externalCounts?: ExternalCounts | null
 ): ResultsData => {
     const participantCues = form.data.filter(
         item => item.question.word.trim().length > 0
@@ -108,6 +113,7 @@ export const buildResultsData = (
                     stats = {
                         displayWord: originalWord.trim(),
                         respondentIds: new Set<number>(),
+                        externalCount: 0,
                     };
 
                     cue.associations.set(normalizedWord, stats);
@@ -118,6 +124,19 @@ export const buildResultsData = (
         });
 
         cue.totalRespondents = respondentsForCue.size;
+
+        const external = externalCounts?.[normalizeCueKey(cue.cueWord)];
+        if (external) {
+            cue.totalRespondents += external.respondents;
+            Object.entries(external.responses).forEach(([normalizedWord, count]) => {
+                let stats = cue.associations.get(normalizedWord);
+                if (!stats) {
+                    stats = { displayWord: normalizedWord, respondentIds: new Set<number>(), externalCount: 0 };
+                    cue.associations.set(normalizedWord, stats);
+                }
+                stats.externalCount += count;
+            });
+        }
     });
 
     /**
@@ -191,7 +210,7 @@ export const buildResultsData = (
             cue.associations.entries()
         ).sort((a, b) => {
             const countDifference =
-                b[1].respondentIds.size - a[1].respondentIds.size;
+                getAssociationCount(b[1]) - getAssociationCount(a[1]);
 
             return countDifference !== 0
                 ? countDifference
@@ -207,7 +226,7 @@ export const buildResultsData = (
         // Build the participant-facing association results.
         const associations = uniqueParticipantResponses.map(response => {
             const stats = cue.associations.get(response.normalizedWord);
-            const matchingRespondents = stats?.respondentIds.size ?? 0;
+            const matchingRespondents = stats ? getAssociationCount(stats) : 0;
             const totalRespondents = cue.totalRespondents;
 
             const rank =

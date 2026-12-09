@@ -134,7 +134,7 @@ const DesktopWordRow = ({
                                 color="text.secondary"
                                 sx={{ overflowWrap: "anywhere" }}
                             >
-                                {association.word}
+                                {association.word.toLowerCase()}
                             </Typography>
 
                             <AssociationStatus

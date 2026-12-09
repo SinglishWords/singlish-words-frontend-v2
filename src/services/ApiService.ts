@@ -1,7 +1,13 @@
 import axios, { AxiosError, AxiosResponse } from "axios";
+import { GetDirectAssociationsRes } from "src/types/api/association.dto";
+import type { ExternalCounts } from "src/types/api/externalCounts.dto";
 
+// During local development, uncomment this line
 // const API_BASE_URL = "http://localhost:8080/";
-const API_BASE_URL = "https://singlishwords.nus.edu.sg/api/v1/";
+// const API_BASE_URL = "https://singlishwords.nus.edu.sg/api/v1/";
+// Test server
+// const API_BASE_URL = "https://103.3.62.118.nip.io/api/v1/";
+const API_BASE_URL = "/api/v1/";
 
 const getApiErrorMessage = (error: unknown): ApiResponseError => {
   const defaultError = {
@@ -59,6 +65,17 @@ export const fetchAllAnswers = async () => {
   try {
     const response = await ApiService.get("/answers");
     return response.data;
+  } catch (error) {
+    throw getApiErrorMessage(error);
+  }
+};
+
+export const fetchExternalCounts = async (
+  cues: string[]
+): Promise<ExternalCounts> => {
+  try {
+    const response = await ApiService.post("/external-counts", { cues });
+    return response.data ?? {};
   } catch (error) {
     throw getApiErrorMessage(error);
   }

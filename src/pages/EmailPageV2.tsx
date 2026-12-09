@@ -20,10 +20,12 @@ import ShareContribution from "src/components/results/ShareContribution";
 import NUSLogo from "src/assets/images/NUS_Logo.png";
 import { useEffect, useMemo, useState } from "react";
 import type { Answer } from "src/types/api/answer.dto";
-import { fetchAllAnswers } from "src/services/ApiService";
+import { fetchAllAnswers, fetchExternalCounts } from "src/services/ApiService";
 import { buildResultsData, buildSinglishScore } from "src/utils/logic/resultsLogic";
 import { loadSinglishDictionary } from "src/utils/logic/singlishDictionaryLogic";
 import { SinglishScoreSection } from "src/components/results/SinglishScoreSection";
+import type { ExternalCounts } from "src/types/api/externalCounts.dto";
+import { USE_EXTERNAL_COUNTS } from "src/utils/logic/externalCountsLogic";
 
 type EmailPageV2Props = {
     form: Form;
@@ -105,6 +107,16 @@ const StatCard = ({ value, label }: StatCardProps) => {
     );
 };
 
+const loadExternalCounts = async (cueWords: string[]): Promise<ExternalCounts | null> => {
+    if (!USE_EXTERNAL_COUNTS || cueWords.length === 0) return null;
+    try {
+        return await fetchExternalCounts(cueWords);
+    } catch (e) {
+        console.warn("External counts unavailable, using study data only", e);
+        return null;
+    }
+};
+
 export const EmailPageV2 = ({
     form,
     setForm,
@@ -120,6 +132,7 @@ export const EmailPageV2 = ({
 
     const [singlishWords, setSinglishWords] = useState<ReadonlySet<string> | null>(null);
     const [dictionaryError, setDictionaryError] = useState(false);
+    const [externalCounts, setExternalCounts] = useState<ExternalCounts | null>(null);
 
     // Fetch the study-wide answer dataset.
     useEffect(() => {
@@ -130,10 +143,19 @@ export const EmailPageV2 = ({
                 setIsLoadingAnswers(true);
                 setAnswersError(null);
 
-                const answers: Answer[] = await fetchAllAnswers();
+                const cueWords = form.data
+                    .map(item => item.question.word.trim())
+                    .filter(Boolean);
+
+                const [answers, external] = await Promise.all([
+                    fetchAllAnswers(),
+                    loadExternalCounts(cueWords),
+                ]);
 
                 if (isMounted) {
                     setAllAnswers(answers);
+                    setExternalCounts(external);
+                    console.log("External", external)
                 }
             } catch (error) {
                 console.error("Error fetching answers:", error);
@@ -153,7 +175,7 @@ export const EmailPageV2 = ({
         return () => {
             isMounted = false;
         };
-    }, []);
+    }, [form.data]);
 
     // Count every non-empty association submitted by the participant.
     const associationsContributed = useMemo(() => {
@@ -177,11 +199,9 @@ export const EmailPageV2 = ({
         return new Set(answeredCueWords).size;
     }, [form.data]);
 
-
-
     const resultsData = useMemo(
-        () => buildResultsData(form, allAnswers),
-        [form, allAnswers]
+        () => buildResultsData(form, allAnswers, externalCounts),
+        [form, allAnswers, externalCounts]
     );
 
     useEffect(() => {
