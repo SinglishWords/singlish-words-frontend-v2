@@ -155,7 +155,6 @@ export const EmailPageV2 = ({
                 if (isMounted) {
                     setAllAnswers(answers);
                     setExternalCounts(external);
-                    console.log("External", external)
                 }
             } catch (error) {
                 console.error("Error fetching answers:", error);
