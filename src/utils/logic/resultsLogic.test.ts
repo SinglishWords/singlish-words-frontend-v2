@@ -2,6 +2,7 @@
 import { buildResultsData } from "./resultsLogic";
 import type { Answer } from "src/types/api/answer.dto";
 import type { Form } from "src/types/state/form.dto";
+import type { ExternalCounts } from "src/types/api/externalCounts.dto";
 
 const createForm = (
     responses: string[] = ["afraid"]
@@ -522,4 +523,62 @@ describe("buildResultsData", () => {
 
     });
 
+});
+
+const kiasuExternal = (
+    respondents: number,
+    responses: Record<string, number>
+): ExternalCounts => ({ kiasu: { respondents, responses } });
+
+describe("external counts", () => {
+    it("leaves results unchanged when no external counts are given", () => {
+        const answers = [createAnswer()];
+        const base = buildResultsData(createForm(), answers);
+        expect(buildResultsData(createForm(), answers, null)).toEqual(base);
+        expect(buildResultsData(createForm(), answers, {})).toEqual(base);
+    });
+
+    it("adds external respondents and counts to the study counts", () => {
+        const result = buildResultsData(createForm(), [createAnswer()], kiasuExternal(39, { afraid: 12 }));
+        expect(result.highlights[0].matchingRespondents).toBe(13);
+        expect(result.highlights[0].totalRespondents).toBe(40);
+        expect(result.highlights[0].category).toBe("common");
+    });
+
+    it("lets external data lift a cue above the minimum respondents", () => {
+        const without = buildResultsData(createForm(), [createAnswer()]);
+        const withExternal = buildResultsData(createForm(), [createAnswer()], kiasuExternal(10, { afraid: 2 }));
+        expect(without.highlights[0].category).toBe("more-data-needed");
+        expect(withExternal.highlights[0].category).not.toBe("more-data-needed");
+    });
+
+    it("uses external-only associations when ranking", () => {
+        const result = buildResultsData(createForm(), [createAnswer()],
+            kiasuExternal(40, { afraid: 2, scared: 10, worried: 8, nervous: 6 }));
+        expect(result.highlights[0].matchingRespondents).toBe(3);
+        expect(result.highlights[0].category).toBe("less-common");
+    });
+
+    it("marks a response nobody else gave as distinctive", () => {
+        const result = buildResultsData(createForm(), [createAnswer()], kiasuExternal(40, { scared: 10, worried: 8 }));
+        expect(result.highlights[0].matchingRespondents).toBe(1);
+        expect(result.highlights[0].category).toBe("distinctive");
+    });
+
+    it("matches cue words and responses ignoring case and spaces", () => {
+        const form = createForm(["  AFRAID "]);
+        form.data[0].question.word = " Kiasu ";
+        const result = buildResultsData(form, [createAnswer()], kiasuExternal(39, { afraid: 12 }));
+        expect(result.highlights[0].matchingRespondents).toBe(13);
+        expect(result.highlights[0].category).toBe("common");
+    });
+
+    it("falls back to study data for cues missing from the external data", () => {
+        const answers = [createAnswer()];
+        const base = buildResultsData(createForm(), answers);
+        const result = buildResultsData(createForm(), answers, {
+            other: { respondents: 50, responses: { afraid: 20 } },
+        });
+        expect(result).toEqual(base);
+    });
 });

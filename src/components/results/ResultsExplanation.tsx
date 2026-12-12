@@ -31,9 +31,9 @@ const explanationItems = [
             "Your association has been provided by a relatively large proportion of respondents for that cue word. This indicates that the association is frequently observed in the current sample.",
     },
     {
-        title: "What does Rare mean?",
+        title: "What does Less common mean?",
         content:
-            "Your association has been observed, but it appears less frequently than more common associations in the current sample.This means that your response is shared by some other participants, but is a more distinctive way of associating with this word.",
+            "Your association has been observed, but it appears less frequently than the most common associations for this cue word. This means your response is shared by some other participants, but it is a less typical way of associating with this word.",
     },
     {
         title: "What does Unique mean?",

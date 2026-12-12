@@ -65,7 +65,7 @@ const categoryStyles = {
         chipColor: "#174B83",
     },
     "less-common": {
-        label: "rare",
+        label: "less common",
         chipBg: "#FFF0E0",
         chipColor: "#A64B12",
     },
@@ -106,7 +106,7 @@ export const HighlightCard = ({ item }: HighlightCardProps) => {
         totalRespondents !== undefined &&
             totalRespondents > 0 &&
             matchingRespondents !== undefined
-            ? Math.round((matchingRespondents / totalRespondents) * 100)
+            ? Math.floor((matchingRespondents * 100) / totalRespondents)
             : null;
 
     const hasFrequencyData =
@@ -257,7 +257,7 @@ export const HighlightCard = ({ item }: HighlightCardProps) => {
                                 textAlign: "right",
                             }}
                         >
-                            {percentage}%
+                            {percentage !== null && percentage < 1 ? "<1%" : `${percentage}%`}
                         </Typography>
                     </Stack>
                 </>
